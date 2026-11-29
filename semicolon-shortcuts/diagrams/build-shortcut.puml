@@ -7,6 +7,6 @@ participant "Existing picker" as Picker
 
 Author -> List: docs: URL | label
 Author -> AutoKey: Bind ;;docs
-AutoKey -> Picker: On trigger: docs, erase
+AutoKey -> Picker: On ;;docs: run with docs
 Picker --> Author: Chosen URL at the cursor
 @enduml

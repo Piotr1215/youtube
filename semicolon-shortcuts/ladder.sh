@@ -7,7 +7,7 @@
 set -euo pipefail
 
 current="${1:?usage: ladder.sh <step number>}"
-steps=("select" "copy output" "recall" "find a file" "insert a path" "insert anywhere")
+steps=("select" "recall" "copy output" "complete a path" "insert anywhere")
 
 line=""
 for ((i = 0; i < current; i++)); do

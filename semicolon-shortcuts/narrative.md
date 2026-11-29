@@ -1,75 +1,73 @@
 # Narrative
 
-A teammate asks how the terminal pastes text and where to find the fuzzy finder. The answer is a short note with the Alacritty config path, the `Shift+Insert` binding, and the fzf project link. The same note runs through the video. Each demo leaves something visible in it.
+## Journey
 
-The story starts with a familiar act, copying something already on screen. It moves to finding a missing value, then getting it directly into the draft. Each step gets one explanation and leaves the next problem visible.
+- Problem: the value I need is somewhere else, and I keep leaving what I am writing to fetch it.
+- Why the usual ways fall short: copying needs the value on screen, and the terminal's own tools stop at the prompt.
+- New understanding: a word typed anywhere can start a script, and the script can bring a value to the cursor.
+- How each discovery leads to the next: copying leaves one clipboard, a history still needs the mouse, the terminal removes the mouse, and the terminal ends at its own window.
+- What the viewer can do at the end: make a shortcut for a value they keep fetching, with the tools their own desktop offers.
+- So what, now what, then what: the value comes to the cursor; a list and a word that opens it; a first list for the value that keeps sending you away.
 
-## Screen and voice
+## Subject and example
 
-The screen shows what to look at while the narration explains why it matters. Start on the draft with two empty fields. Hold on the real command output, the chosen path at the cursor, and the completed draft when each appears. Use a title and diagram for each sequence. Give each new milestone a short gain and remaining limit when that limit motivates the next slide.
+The subject is bringing a value to the cursor instead of going to find it. The example is one configuration file, found by hand, then by the shell, then by a word typed in the middle of a command. The example is spoken, and no slide depends on a demo to make its point. The only demo is the system itself: using it, then building a shortcut from nothing.
 
 ## Narration
 
-### The note by hand
+### Manual copy and paste
 
-1. I can select a URL in the browser or a line of command output and copy it with the mouse. That gets a visible value into the teammate's note.
-2. For command output, a shell suffix skips the mouse. If another copy replaces the file path, clipboard history brings it back.
-3. The clipboard can only give me values I have already copied. A fuzzy finder can find an unseen path, and its shell binding drops that path into the command I'm typing. The draft still has no shell binding.
+1. We all start by selecting something with the mouse and copying it. It works everywhere, and the next copy wipes out the last.
+2. So we install a clipboard manager. There are plenty, they all keep a history of what was copied, and the hand still goes to the mouse for every copy.
 
-### The missing piece
+### Terminal tools
 
-4. The useful part of the finder is picking from a list while I'm in the middle of something. On X11, it can start from the keys typed in the focused app, show choices in a desktop menu, and deliver the picked value back to that app.
-5. AutoKey recognises the trigger and calls a script with a list name. The script reads a file or runs a program, sends labels to rofi, and uses the selected row to get the original value. It waits for the original window before clearing the trigger and pasting the value.
-6. A phrase can insert fixed text on its own. A picker needs a list, and the list can be a small file I maintain or a program that gets the current values. A picker with one result can paste it immediately.
+3. In the terminal a command can do the copying. A global alias expands anywhere on the line, so a capital C at the end puts the output on the clipboard. I use it all the time. It still needs a value that is already printed.
+4. The shell can also find the value. It completes a path from a few letters of each part, or from a pattern, with nothing to install. That puts the path straight into the command, but only a path, and only at the prompt.
 
-### The same note, assembled in place
+### Beyond the terminal
 
-7. I can pick the same configuration inside the command and then inside an editor or chat draft. Both get the value from the same list, so I don't have to carry it between apps. The project link still needs its own list.
-8. I can keep a list of useful project links and give it a word. When the link appears in the same note, the only new pieces are the values and a binding to the picker I already have.
-9. The whole system is a way to bring a value to the cursor. A first useful list is whatever I copied several times this week.
+5. Each limit so far names a job: hear keys in any app, hold a list of anything, show a menu over any window, and put the choice at the cursor. A small script ties the pieces together.
+6. The shortcut starts from what I type. A program recognizes the word and runs the script, the script shows the list, and the choice goes back to where I was typing.
+7. Shortcuts come in kinds. Some let me pick from a list, some paste a command's value straight away, some build a command for me, and some just paste a snippet.
+8. What makes it work is small. The app that hears the word holds its settings and a script to run, and the script takes the name of a list.
+9. Here it is in use, in the middle of a command. Then I build a fresh one, live.
+10. Nothing here depends on my desktop. Each role can be filled by another tool, and the picker script is the part to adapt.
 
-## Demo beats and what stays on screen
+## Moments
 
-Keep the draft open with `Paste key: Shift+Insert`, `Config file: …`, and `fzf docs: …`. Run the terminal demos in presenterm's terminal. Each slide hands off to the next problem.
+| Slide | Viewer's question | What it makes concrete |
+|---|---|---|
+| Copying with the Mouse | Where does everyone start? | The first rung and its limit |
+| Clipboard History | Can an earlier copy come back? | A history next to the clipboard |
+| Copying What a Command Prints | Can I copy without the mouse? | The global alias and where the output goes |
+| A Path at the Cursor | What if it is not printed yet? | What is typed, and what Tab leaves |
+| What the Fix Needs | What would work everywhere? | Each limit, the job it names, the piece that does it |
+| From Keys to Value | How do the pieces work together? | The sequence, starting in any app |
+| Kinds of Shortcut | What can a shortcut do? | The kinds, each with its word and what lands |
+| AutoKey Configuration | Where does the word live? | The settings and the script behind the dotfiles picker |
+| The Picker's Interface | What does the script expect? | What goes in and what a line of a list means |
+| A File Picked Mid-Command | What does it look like in use? | The word, the menu, the finished command |
+| Building a Shortcut | How is a new one made? | The sequence, before the live build |
+| Getting Started | What do I need on my desktop? | The roles, with the tools that fill them |
 
-### Demo 1. Find the setting and build the note by hand
+## Live build
 
-- Select and copy the fzf URL in the browser. In the terminal, run `realpath .config/alacritty/alacritty.toml`, then select and copy the path the same way. Put the values in the draft.
-- Show `realpath .config/alacritty/alacritty.toml C` once. The absolute path reaches the clipboard without a mouse selection.
-- With `curl -sI ` at the prompt, use history to recover the earlier fzf URL after the clipboard has moved on to the path. Open the menu only after both public values have replaced the initial contents.
-- Run `fzf` once to find a path that is missing from the screen. Start `rg -w Paste `, then use Ctrl-T and `alactoml` to put the result into the command. Return to the draft and point out its remaining gap. The same key there cannot open the shell's file picker.
+The fresh picker is built by hand in a separate pane, in as many takes as it needs. `just reset` clears the last take, and what it clears is moved to `.takes/`, never deleted.
 
-- ✓ A command, the clipboard and a finder can get the values into the note.
-- ✗ The shell picker ends at the prompt. In the draft, the values still come from another app.
+Files and windows touched, in order:
 
-### Design and code before the shortcut demo
+1. The list, `~/.config/value-sets/docs`, holding a single line: `https://github.com/junegunn/fzf | fzf`
+2. The AutoKey window. Select My Phrases, then New, Script, and name it `docs_picker`. The script is a single line:
 
-Show the full sequence with `just plantuml use-shortcut`. The first and last messages go through the same app. Bash reads a value set and sends labels to rofi, which returns the selected row.
+   ```python
+   import subprocess; subprocess.Popen(["/home/decoder/dev/dotfiles/scripts/__value_picker.sh", "docs"])
+   ```
 
-Keep source to the interfaces the viewer needs. Show the AutoKey abbreviation and the `subprocess.Popen` line that passes the set name and trigger length. Show one real `VALUE<TAB>label` row and the `rofi -dmenu` call. Explain the focus check, trigger erasure and clipboard restore while pointing at the return path.
+3. In the same window, Abbreviation, Set: add `;;docs`, tick Omit trigger character, leave the rest as it is, and save. AutoKey needs no restart.
+4. At a prompt: `curl -sI ;;docs` and Space. A list with a single line pastes it at once.
+5. Back in the list, add a second line: `https://github.com/davatorium/rofi | rofi`. The same word now opens a menu, and nothing in AutoKey changed.
 
-A fixed phrase with public sample text, a plain URL list, and the executable dotfiles list show the types without opening the personal shortcut inventory.
+The AutoKey window lists the names of every entry beside the new one, and clicking a phrase shows its text. Keep the first try in Alacritty. A GTK text field drops the keys AutoKey sends to erase the word. `;;?` and `;;ssh` open private menus, so neither goes on screen.
 
-### Demo 2. Fill the same field from where the cursor is
-
-- Start `rg -w Paste ` in the same terminal. Type `;;dot` and Space, search `alacritty.toml`, and select the same configuration file from Demo 1. Hold on the completed command before running it so the insertion is visible.
-- Switch to the working draft, leave the cursor after `Config file:`, and pick that file again. Show the same path appearing in the draft without a trip to the terminal to copy it. Leave the `fzf docs:` field empty in this copy of the note.
-
-- ✓ The same picker fills in the command and the draft on X11.
-- ✗ The project link needs a list of its own.
-
-### Demo 3. Add the list, then finish the note
-
-- Use `just plantuml build-shortcut` to show how the list, AutoKey entry and existing picker fit together before registering the binding.
-- Show the checked-in `lists/docs` row for fzf. Show how `;;docs` points the picker at that list, then register the demo binding from the same terminal. The list and binding are the visible inputs. The registration helper is just what applies them on the recording machine.
-- Pick the link at the `curl -sI ` prompt. Then return to the pending `fzf docs:` field in the same draft and use the same `;;docs` trigger there. Hold on the completed note. It contains the same values as the manual version.
-
-- ✓ A file of links and a trigger are enough to pick a new value in place.
-- ▶ The first list to make is one for a value that keeps sending you to another app.
-
-## Recording state
-
-- The reference note and working draft contain only the public file path, shortcut and URL. Use draft text throughout.
-- Clipboard history uses the demo profile with two public entries and a two-entry limit. The live history can pick up whatever the monitored X11 selection already holds at startup. Start the demo profile before seeding both entries and never open the menu before they are present.
-- `;;dot` uses the regular public dotfiles example. The rofi query is `alacritty.toml`; `alactoml` is for fzf. A live `;;?` menu would reveal the personal shortcut inventory.
-- Register `;;docs` through the demo helper. Its live-step cleanup removes the demo's list and binding. Reset restores the presenter's clipboard manager if the demo profile was used.
+Tested on an isolated X server with AutoKey 0.95.10 and Alacritty: the same script and settings, dropped in as files, pasted the single line and the picked line every time in repeated runs. The clicks in the AutoKey window are for the rehearsal.

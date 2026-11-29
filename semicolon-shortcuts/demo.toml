@@ -1,18 +1,10 @@
 deck = "semicolon-shortcuts"
 
-# The changes the deck makes to the desktop. "A New List, Live" registers
-# ;;docs, and the clipboard demos swap in an empty clipboard history. just
-# reset takes both back, so the deck is ready to record again.
+# The one change the deck makes to the desktop: the ;;docs picker built live.
+# just reset moves the last take aside, so the next one starts from nothing.
 [[component]]
-name = "docs trigger"
+name = "live picker"
 kind = "command"
 live = true
-probe = "./demo.sh registered"
-remove = "./demo.sh unregister"
-
-[[component]]
-name = "clip history"
-kind = "command"
-live = true
-probe = "./demo.sh clip-swapped"
-remove = "./demo.sh clip-own"
+probe = "./demo.sh built"
+remove = "./demo.sh unbuild"

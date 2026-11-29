@@ -1,6 +1,6 @@
 @startuml
 hide footbox
-participant "X11 app" as App
+participant "Any app" as App
 participant AutoKey
 participant "Bash picker" as Picker
 participant rofi
