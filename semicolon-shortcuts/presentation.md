@@ -31,35 +31,20 @@ figlet -f small -w 84 "Copy and Paste"
 
 <!-- end_slide -->
 
-## Copying with the Mouse
+## Ways of Copying
 
-> Select it, copy it, paste it: where everyone starts.
-
-```bash +exec_replace
-./ladder.sh 1
-```
+> Everyone selects and copies. A clipboard manager keeps every copy.
 
 ```bash +exec_replace
-printf '  \e[32m%s\e[0m\n' '✓ Works in every app.'
-printf '  \e[31m%s\e[0m\n' '✗ Each copy replaces the last.'
-```
-
-<!-- end_slide -->
-
-## Clipboard History
-
-> A clipboard manager keeps every copy, and there are plenty to choose from.
-
-```bash +exec_replace
-./ladder.sh 2
-```
-
-```bash +exec_replace
-printf '  %s\n' 'copy ─▶ clipboard ─▶ paste'
-printf '  %s\n' '            │'
-printf '  %s\e[36m%s\e[0m%s\n' '            └─▶ ' 'history' ', newest first ─▶ pick an older copy ─▶ paste'
+printf '  \e[90m%s\e[0m\n' 'the mouse'
+printf '  \e[1;33m%s\e[0m%s\n' 'select' ' ─▶ copy ─▶ clipboard ─▶ paste'
+printf '  \e[31m%s\e[0m\n\n' '✗ Each copy replaces the last.'
+printf '  \e[90m%s\e[0m\n' 'a clipboard manager'
+printf '  %s\n' 'select ─▶ copy ─▶ clipboard ─▶ paste'
+printf '  %s\n' '                      │'
+printf '  %s\e[36m%s\e[0m%s\e[1;33m%s\e[0m%s\n' '                      └─▶ ' 'history' ' ─▶ ' 'recall' ' ─▶ paste'
 echo
-printf '  \e[32m%s\e[0m\n' '✓ Any earlier copy comes back.'
+printf '  \e[32m%s\e[0m\n' '✓ Works in every app, and any earlier copy comes back.'
 printf '  \e[31m%s\e[0m\n' '✗ The hand still leaves the keyboard to make each copy.'
 ```
 
@@ -129,16 +114,16 @@ printf '  \e[31m%s\e[0m\n' '✗ Paths only, and only at the prompt.'
 
 ## What the Fix Needs
 
-> Each limit met so far names a job, and each job gets a piece.
+> Each limit met so far names a job.
 
 ```bash +exec_replace
-printf '  \e[90m%s\e[0m\n\n' 'limit so far                    the fix needs             piece'
-printf '  \e[31m%s\e[32m%s\e[1;36m%s\e[0m\n' '✗ completion only at a prompt   ' '✓ keys heard in any app   ' 'AutoKey'
-printf '  \e[31m%s\e[32m%s\e[1;36m%s\e[0m\n' '✗ paths and nothing else        ' '✓ lists of anything       ' 'a file or a program'
-printf '  \e[31m%s\e[32m%s\e[1;36m%s\e[0m\n' '✗ choices stay in the shell     ' '✓ a menu over any window  ' 'rofi'
-printf '  \e[31m%s\e[32m%s\e[1;36m%s\e[0m\n' '✗ a copy still needs a paste    ' '✓ the pick at the cursor  ' 'a clipboard paste'
+printf '  \e[90m%s\e[0m\n\n' 'limit so far                    the fix needs'
+printf '  \e[31m%s\e[32m%s\e[0m\n' '✗ completion only at a prompt   ' '✓ keys heard in any app'
+printf '  \e[31m%s\e[32m%s\e[0m\n' '✗ paths and nothing else        ' '✓ lists of anything'
+printf '  \e[31m%s\e[32m%s\e[0m\n' '✗ choices stay in the shell     ' '✓ a menu over any window'
+printf '  \e[31m%s\e[32m%s\e[0m\n' '✗ a copy still needs a paste    ' '✓ the pick at the cursor'
 echo
-printf '  \e[33m%s\e[0m\n' 'A bash script, the value picker, ties the pieces together.'
+printf '  \e[33m%s\e[0m\n' 'A bash script, the value picker, ties them together.'
 ```
 
 <!-- end_slide -->
