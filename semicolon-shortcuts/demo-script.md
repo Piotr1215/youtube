@@ -104,13 +104,13 @@ Slide: none yet. It goes after Text In, Text Out, once that part of the narrativ
 ### 3. The pick
 
 - Do: type `alac`, then Enter.
-- Screen: the path joins the sentence, and an editor opens in a window of its own, with my text below.
+- Screen: the path joins the sentence, and a box opens over the terminal, with the sentence still at the prompt.
 - Say: "The path lands in the sentence, and the second word asks me what to do with it."
 
 ### 4. The request
 
 - Do: type `give me the command`, then Esc and `ZZ`.
-- Screen: after a few seconds, a `git log` command in place of the sentence, not run. The wording differs a little between takes.
+- Screen: the box shrinks to a strip in the corner that names the model. After a few seconds, a `git log` command in place of the sentence, not run. The wording differs a little between takes.
 - Say: "The request goes in the box and the text stays in the field, so they never mix. What comes back is a command, and it waits for me to press Enter."
 
 ### 5. The answer
