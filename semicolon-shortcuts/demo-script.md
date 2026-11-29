@@ -104,7 +104,7 @@ Slide: none yet. It goes after Text In, Text Out, once that part of the narrativ
 ### 3. The pick
 
 - Do: type `alac`, then Enter.
-- Screen: the path joins the sentence, and a box opens over the terminal, with the sentence still at the prompt.
+- Screen: the path joins the sentence, and a box opens over the terminal. Under the line it shows the sentence the model will get.
 - Say: "The path lands in the sentence. The second word asks if I want to add anything, and most of the time I just close the box."
 
 ### 4. The request
