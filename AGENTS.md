@@ -124,9 +124,9 @@ Avoid sandwitching content between two blockquotes. ONly one blockqute per page.
 - Open every chapter with a divider slide: a noun phrase `##` heading, one blockquote question the chapter answers, and `./journey.sh N`. The map shows viewers where they are and cues the presenter to introduce the chapter.
 - The chapters are strung on one thread. Edit `chapters` in the deck's `journey.sh` to match the divider headings, in order, and `links` to say what leads from each to the next: what the chapter gave and what it left open. `narrative.md` has the same lines, and the narration speaks them at each change of chapter. A chapter that could swap places with its neighbour is in the wrong story.
 - Show the payoff early, once the viewer knows the problem it solves: inside chapter one, before any concept, never before the problem.
-- So what, now what, then what shape the whole deck. Answer them once on a Takeaways slide near the end (✓ ✓ ▶ rows), not on every slide.
+- So what, now what, then what shape the whole deck. Answer them once on a Takeaways slide near the end (each question with its meaning in grey and the answer below it, as in `slides_template.md`), not on every slide.
 - A chapter holds only its own slides. After inserting or moving a divider, check that the slides following it belong to it.
-- A title says what the slide shows, in the words the presenter would use to introduce it: "Useful Tools in Moreutils", "Using an LLM as a Classifier", "How LoRA Fine-tuning Works". Never a dramatic phrase that needs the talk to make sense ("The Whole Sentence at Once"), and never bare terms like a man page heading ("Standard Streams and Exit Codes", better "How Unix Commands Work Together"). Every line on a slide and the links of the map are as plain.
+- A title says what the slide shows, in the words the presenter would use to introduce it: "Useful Tools in Moreutils", "Using an LLM as a Classifier", "How LoRA Fine-tuning Works". Never a dramatic phrase that needs the talk to make sense ("The Whole Sentence at Once"), and never bare terms like a man page heading ("Standard Streams and Exit Codes", better "How Unix Commands Work Together"), and never a title that only says that something happens ("What Happens When a Pipe Runs", better "How the Shell Connects Commands with Pipes"). Every line on a slide and the links of the map are as plain.
 
 ## Slide Content
 
@@ -137,7 +137,10 @@ Avoid sandwitching content between two blockquotes. ONly one blockqute per page.
 - Nerd Font glyphs render zero width in presenterm and shift everything after them. Use plain Unicode: `›` `•` `▶` `✓` `✗` `│` `─`.
 - Draw boxes open on the right, with no right border, so uneven line lengths never break the frame.
 - Put a colored summary line below a diagram, separated by a blank line.
-- Cut number slogans ("Two queries, two pastes") and coordinate counts ("30 x, 29 y"); both read as AI tells.
+- Do not count what need not be counted. "Six reports of the outage use four different wordings" would say the same with twenty and seventeen, so say what differs and why: "The same outage is reported in different words, and uniq compares characters." A number stays only when it is the point: a year, a cutoff, a measured result. Number slogans ("Two queries, two pastes") go too.
+- Foundations come first and get as many slides as they have steps, each with one small aha moment. The audience uses the tools daily and knows them in fragments, so lay out every building block, show the real thing with real values, and let each slide answer the question the one before leaves open. Explain every term and acronym where it first appears: what kind of thing it is, what the letters stand for, one example.
+- A chart names both axes and marks the points the story uses.
+- Box diagrams have exactly aligned walls. Draw them on a grid with code, never by counting spaces.
 - Verify every technical claim against the source or by running it, and show real output. Check what a feature can and cannot do before contrasting it with the tool.
 
 ## Replayable Demos

@@ -121,9 +121,16 @@ just plantuml diagram-name
 ## Takeaways
 
 ```bash +exec_replace
-printf '  \e[32m%s\e[0m\e[36m%s\e[0m%s\n' '✓ ' 'so what     ' 'why the viewer should care'
-printf '  \e[32m%s\e[0m\e[36m%s\e[0m%s\n' '✓ ' 'now what    ' 'what the viewer already knows that helps'
-printf '  \e[1;33m%s\e[0m\e[36m%s\e[0m%s\n' '▶ ' 'then what   ' 'the one action to take next'
+q() { printf '  \e[1;%sm%s\e[0m\e[38;2;128;128;128m%s\e[0m\n' "$1" "$2" "$3"; }
+a() { printf '              \e[37m%s\e[0m\n' "$@"; }
+q 36 'SO WHAT?    ' 'why it matters'
+a 'the gain, in a plain sentence'
+printf '\n'
+q 32 'NOW WHAT?   ' 'what to do with it'
+a 'what to try first'
+printf '\n'
+q 33 'THEN WHAT?  ' 'where it leads'
+a 'where to take it from there'
 ```
 
 <!-- end_slide -->
