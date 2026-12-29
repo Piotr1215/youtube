@@ -119,17 +119,18 @@ Avoid sandwitching content between two blockquotes. ONly one blockqute per page.
 
 `slides_template.md` holds this structure; `just start <folder>` copies it with `journey.sh`. `tmux-regex-copy/` is the reference deck.
 
-- Write `narrative.md` first and get it approved before any slide: the presenterm-writer skill's Step 0 and quality gate apply to every deck here, and nothing below overrides them. The story decides how many slides each beat needs.
+- Write `narrative.md` first and have Codex Astra review it (`~/.claude/scripts/__narrative_review.sh <deck>`), then build the slides without waiting for an approval: the presenterm-writer skill's Step 0 and quality gate apply to every deck here, and nothing below overrides them. The story decides how many slides each beat needs.
 - Tell a story in chapters, from the viewer's problem to their next action: why it matters, basic concepts, built-in or existing ways, the solution, how it works, getting started. Rename and merge to fit the topic.
 - Open every chapter with a divider slide: a noun phrase `##` heading, one blockquote question the chapter answers, and `./journey.sh N`. The map shows viewers where they are and cues the presenter to introduce the chapter.
 - The chapters are strung on one thread. Edit `chapters` in the deck's `journey.sh` to match the divider headings, in order, and `links` to say what leads from each to the next: what the chapter gave and what it left open. `narrative.md` has the same lines, and the narration speaks them at each change of chapter. A chapter that could swap places with its neighbour is in the wrong story.
 - Show the payoff early, once the viewer knows the problem it solves: inside chapter one, before any concept, never before the problem.
 - So what, now what, then what shape the whole deck. Answer them once on a Takeaways slide near the end (✓ ✓ ▶ rows), not on every slide.
 - A chapter holds only its own slides. After inserting or moving a divider, check that the slides following it belong to it.
-- Name chapters neutrally: "Built-in Copying", not "Shortcomings"; "Plugin Internals", not "How the plugin works".
+- A title says what the slide shows, in the words the presenter would use to introduce it: "Useful Tools in Moreutils", "Using an LLM as a Classifier", "How LoRA Fine-tuning Works". Never a dramatic phrase that needs the talk to make sense ("The Whole Sentence at Once"), and never bare terms like a man page heading ("Standard Streams and Exit Codes", better "How Unix Commands Work Together"). Every line on a slide and the links of the map are as plain.
 
 ## Slide Content
 
+- A slide is a PowerPoint page that can run commands: a cue for the presenter and an anchor for the audience, who must see at first glance what it shows. A colored diagram of how the thing works does this best.
 - The presenter talks over every slide. A slide carries one visual and at most one or two short lines; the explanation is spoken.
 - Prefer ASCII diagrams and colored printf rows to prose. Mermaid and images do not render in Alacritty.
 - Keep rendered lines within 84 columns; the slide terminal is about 100 columns at recording font size.
