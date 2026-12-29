@@ -4,6 +4,16 @@ Guidance for coding agents working in this repository.
 
 These rules govern this public repo only. Every deck made here lives here, and no other repo's rules, partials or decks belong in this file.
 
+## Mission
+
+From the channel's description: "My mission is to share enthusiasm and appreciation for digital technology. I want to inspire you to try tools, create and use software and learn new things." Every deck is measured against it:
+
+- The viewer leaves wanting to try something. The end names a first step that works on their own machine, and ideas for their own work beyond the talk's example.
+- Enthusiasm comes from understanding. Show how the thing works inside, with a diagram, before showing what it does; one good example is enough.
+- Appreciation has people in it. Say who built a tool, when, and which problem they had, with a source.
+- Say why it is worth it, and where the obvious alternative is better. A talk without a downside sounds like an advert.
+- Viewers are free to build their own. Leave something open for them, and never end on the presenter's tool alone.
+
 ## Build & Test Commands
 - Run slide presentations: `just present` or `slides slides.md`
 - Run a demo script: `bash demo.sh` or `./demo.sh`
@@ -112,7 +122,7 @@ Avoid sandwitching content between two blockquotes. ONly one blockqute per page.
 - Write `narrative.md` first and get it approved before any slide: the presenterm-writer skill's Step 0 and quality gate apply to every deck here, and nothing below overrides them. The story decides how many slides each beat needs.
 - Tell a story in chapters, from the viewer's problem to their next action: why it matters, basic concepts, built-in or existing ways, the solution, how it works, getting started. Rename and merge to fit the topic.
 - Open every chapter with a divider slide: a noun phrase `##` heading, one blockquote question the chapter answers, and `./journey.sh N`. The map shows viewers where they are and cues the presenter to introduce the chapter.
-- Edit the `chapters` array in the deck's `journey.sh` to match the divider headings, in order.
+- The chapters are strung on one thread. Edit `chapters` in the deck's `journey.sh` to match the divider headings, in order, and `links` to say what leads from each to the next: what the chapter gave and what it left open. `narrative.md` has the same lines, and the narration speaks them at each change of chapter. A chapter that could swap places with its neighbour is in the wrong story.
 - Show the payoff early, once the viewer knows the problem it solves: inside chapter one, before any concept, never before the problem.
 - So what, now what, then what shape the whole deck. Answer them once on a Takeaways slide near the end (✓ ✓ ▶ rows), not on every slide.
 - A chapter holds only its own slides. After inserting or moving a divider, check that the slides following it belong to it.
