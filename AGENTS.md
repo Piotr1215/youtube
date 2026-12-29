@@ -139,7 +139,9 @@ Avoid sandwitching content between two blockquotes. ONly one blockqute per page.
 - Put a colored summary line below a diagram, separated by a blank line.
 - Do not count what need not be counted. "Six reports of the outage use four different wordings" would say the same with twenty and seventeen, so say what differs and why: "The same outage is reported in different words, and uniq compares characters." A number stays only when it is the point: a year, a cutoff, a measured result. Number slogans ("Two queries, two pastes") go too.
 - Foundations come first and get as many slides as they have steps, each with one small aha moment. The audience uses the tools daily and knows them in fragments, so lay out every building block, show the real thing with real values, and let each slide answer the question the one before leaves open. Explain every term and acronym where it first appears: what kind of thing it is, what the letters stand for, one example.
-- A chart names both axes and marks the points the story uses.
+- A chart names both axes and marks the points the story uses. A picture of measured values shows all of them.
+- Every slide shows something: a colored drawing of how a thing works, a real file or a live command, in a good mix. That is the strength of a terminal presentation.
+- A slide that explains nothing new goes, or its idea moves into the slide before. The presenter would skip it.
 - Box diagrams have exactly aligned walls. Draw them on a grid with code, never by counting spaces.
 - Verify every technical claim against the source or by running it, and show real output. Check what a feature can and cannot do before contrasting it with the tool.
 
